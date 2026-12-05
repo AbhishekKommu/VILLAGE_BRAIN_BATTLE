@@ -1,0 +1,31 @@
+.navbar{
+  position:sticky;top:0;z-index:20;
+  background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.navbar .inner{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-head);font-size:1.4rem;font-weight:700;display:flex;gap:8px;align-items:center}
+.nav-links{display:flex;gap:6px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav-links a{padding:8px 14px;border-radius:999px;font-weight:500}
+.nav-links a:hover,.nav-links a.active{background:var(--primary);color:var(--primary-contrast)}
+.theme-switcher{position:relative}
+.theme-toggle{cursor:pointer;border:2px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600}
+.theme-menu{
+  position:absolute;right:0;top:calc(100% + 8px);min-width:270px;padding:10px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);display:none;backdrop-filter:blur(10px);
+}
+.theme-switcher.open .theme-menu{display:block}
+.theme-chip{
+  display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;margin:2px 0;
+  border:2px solid transparent;border-radius:var(--radius-sm);background:transparent;cursor:pointer;text-align:left;
+}
+.theme-chip:hover{background:var(--surface-2)}
+.theme-chip.active{border-color:var(--primary)}
+.theme-chip .dots{display:flex}
+.theme-chip .dots i{width:18px;height:18px;border-radius:50%;margin-right:-5px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.theme-chip small{display:block;color:var(--muted);font-size:.75rem}
+/* Large gallery layout (home page) */
+.theme-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.theme-gallery .theme-chip{flex-direction:column;align-items:flex-start;border:2px solid var(--border);padding:16px;background:var(--surface-2)}
+.theme-gallery .theme-chip .emoji{font-size:1.8rem}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Lobby · Village Brain Battle{% endblock %}
+{% block content %}
+<h1 style="margin-bottom:16px">Hello, {{ current_user.avatar }} {{ current_user.username }}!</h1>
+<div class="lobby-grid">
+  <section class="card stack">
+    <h2>🧠 Solo practice</h2>
+    <p class="muted">10 random questions. Beat your own best score.</p>
+    <a class="btn" href="{{ url_for('game.play') }}">Start solo game</a>
+  </section>
+  <section class="card stack">
+    <h2>🏠 Create a room</h2>
+    <p class="muted">Host a live battle and share the code with friends.</p>
+    <button class="btn accent" id="create-room">Create room</button>
+  </section>
+  <section class="card stack">
+    <h2>🔗 Join a room</h2>
+    <input class="input" id="join-code" placeholder="Enter room code" maxlength="8" style="text-transform:uppercase">
+    <button class="btn secondary" id="join-room">Join room</button>
+    <p id="lobby-error" class="muted"></p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function post(url, body){
+  const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+  return {ok:r.ok, data: await r.json()};
+}
+document.getElementById('create-room').onclick = async () => {
+  const {data} = await post('/api/rooms'); window.location = data.url;
+};
+document.getElementById('join-room').onclick = async () => {
+  const code = document.getElementById('join-code').value.trim();
+  const {ok,data} = await post('/api/rooms/join',{code});
+  if(ok) window.location = data.url; else document.getElementById('lobby-error').textContent = data.error;
+};
+</script>
+{% endblock %}

@@ -1,0 +1,10 @@
+:root{
+  --bg-gradient:linear-gradient(180deg,#ffc2d9,#fff0f6);
+  --surface:rgba(255,240,246,.88); --surface-2:rgba(255,255,255,.66);
+  --text:#4a1d33; --muted:#8e5a74;
+  --primary:#e64980; --primary-contrast:#ffffff; --accent:#be4bdb;
+  --success:#2f9e44; --danger:#c2255c;
+  --border:rgba(150,50,90,.2); --shadow:0 12px 34px rgba(150,40,90,.25);
+  --nav-bg:rgba(255,238,246,.85);
+}
+body::before{background-image:url("../../images/backgrounds/sunrise-village.svg");filter:hue-rotate(310deg) saturate(1.05)}

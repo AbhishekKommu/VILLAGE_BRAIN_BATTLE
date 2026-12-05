@@ -1,0 +1,10 @@
+:root{
+  --bg-gradient:linear-gradient(180deg,#74c0fc,#e7f5ff);
+  --surface:rgba(232,246,255,.86); --surface-2:rgba(255,255,255,.64);
+  --text:#0b2e4a; --muted:#4a6f8c;
+  --primary:#1c7ed6; --primary-contrast:#ffffff; --accent:#15aabf;
+  --success:#2f9e44; --danger:#e03131;
+  --border:rgba(20,90,150,.2); --shadow:0 12px 34px rgba(10,70,130,.25);
+  --nav-bg:rgba(228,244,255,.86);
+}
+body::before{background-image:url("../../images/backgrounds/monsoon-green.svg");filter:hue-rotate(55deg)}

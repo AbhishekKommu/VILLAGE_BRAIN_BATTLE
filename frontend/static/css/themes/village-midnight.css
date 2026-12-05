@@ -1,0 +1,17 @@
+/* Theme pack: village-midnight */
+:root{
+  --bg-gradient:linear-gradient(180deg,#050a22,#2c3f86);
+  --surface:rgba(18,26,66,.78);
+  --surface-2:rgba(40,56,120,.55);
+  --text:#eef1ff;
+  --muted:#a9b6e8;
+  --primary:#ffd166;
+  --primary-contrast:#1a1f3d;
+  --accent:#7aa2ff;
+  --success:#4cd38a;
+  --danger:#ff6b8b;
+  --border:rgba(170,190,255,.22);
+  --shadow:0 14px 38px rgba(0,0,20,.55);
+  --nav-bg:rgba(8,14,40,.82);
+}
+body::before{background-image:url("../../images/backgrounds/midnight-village.svg")}

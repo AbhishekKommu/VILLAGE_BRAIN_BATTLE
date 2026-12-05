@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Battle · Village Brain Battle{% endblock %}
+{% block content %}
+<div id="game-root" data-mode="{{ mode }}" data-code="{{ code }}">
+
+  <!-- Waiting room (multiplayer only) -->
+  <section id="screen-wait" class="card center stack screen" hidden>
+    <h2>Room code</h2>
+    <div class="room-code" id="room-code">{{ code }}</div>
+    <p class="muted">Share this code with your friends.</p>
+    <ul id="wait-players" class="scoreboard"></ul>
+    <button class="btn accent" id="start-btn" hidden>🚀 Start game</button>
+    <p class="muted" id="wait-msg">Waiting for the host to start…</p>
+  </section>
+
+  <!-- Playing -->
+  <div id="screen-play" class="game-layout screen" hidden>
+    <section class="card">
+      <div class="q-top">
+        <span class="badge" id="q-progress"></span>
+        <span class="badge" id="q-category" style="background:var(--accent)"></span>
+        <span class="score-pill">⭐ <span id="score">0</span></span>
+      </div>
+      <div class="timer"><div id="timer-bar"></div></div>
+      <p class="muted center" style="margin-top:6px">⏱ <span id="timer-text">15</span>s</p>
+      <h2 class="q-text" id="q-text">Loading…</h2>
+      <div class="options" id="options"></div>
+      <div id="feedback"></div>
+    </section>
+    <aside class="card" id="side-board" hidden>
+      <h3>Scoreboard</h3>
+      <ul class="scoreboard" id="scoreboard"></ul>
+    </aside>
+  </div>
+
+  <!-- Game over (multiplayer) -->
+  <section id="screen-over" class="card center stack screen" hidden>
+    <h2>🏆 Final results</h2>
+    <div class="podium" id="podium"></div>
+    <div class="row" style="justify-content:center">
+      <a class="btn" href="{{ url_for('game.lobby') }}">Back to lobby</a>
+      <a class="btn secondary" href="{{ url_for('leaderboard.leaderboard') }}">Leaderboard</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if mode == 'multi' %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% if mode == 'multi' %}
+<script src="{{ url_for('static', filename='js/multiplayer.js') }}"></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+/* Theme pack: harvest-festival */
+:root{
+  --bg-gradient:linear-gradient(180deg,#ff9f43,#ffe8b5);
+  --surface:rgba(255,240,214,.88);
+  --surface-2:rgba(255,255,255,.62);
+  --text:#3b1f0b;
+  --muted:#8a5a2b;
+  --primary:#d9480f;
+  --primary-contrast:#ffffff;
+  --accent:#f59f00;
+  --success:#2b8a3e;
+  --danger:#c2255c;
+  --border:rgba(130,70,10,.22);
+  --shadow:0 12px 34px rgba(140,60,0,.28);
+  --nav-bg:rgba(255,236,200,.86);
+}
+body::before{background-image:url("../../images/backgrounds/harvest-festival.svg")}

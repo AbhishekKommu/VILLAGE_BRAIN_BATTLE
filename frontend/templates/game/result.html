@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Results · Village Brain Battle{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>{% if correct >= total * 0.7 %}🏆 Brilliant!{% elif correct >= total * 0.4 %}👏 Well played!{% else %}🌱 Keep growing!{% endif %}</h1>
+  <p>You answered <strong>{{ correct }}</strong> of <strong>{{ total }}</strong> correctly.</p>
+  <div class="stat"><div class="num">{{ points }}</div><div class="muted">points earned</div></div>
+  <div class="row" style="justify-content:center;margin-top:22px">
+    <a class="btn" href="{{ url_for('game.play') }}">Play again</a>
+    <a class="btn secondary" href="{{ url_for('leaderboard.leaderboard') }}">Leaderboard</a>
+  </div>
+</section>
+{% endblock %}

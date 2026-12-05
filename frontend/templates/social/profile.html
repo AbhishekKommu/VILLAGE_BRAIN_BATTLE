@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Profile · Village Brain Battle{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ current_user.avatar }} {{ current_user.username }}</h1>
+  <p class="muted">Joined {{ current_user.created_at.strftime('%d %b %Y') }}</p>
+  <div class="grid grid-3" style="margin-top:16px">
+    <div class="stat"><div class="num">{{ stats.total }}</div><div class="muted">Total points</div></div>
+    <div class="stat"><div class="num">{{ stats.games }}</div><div class="muted">Games played</div></div>
+    <div class="stat"><div class="num">{{ stats.best }}</div><div class="muted">Best score</div></div>
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px">
+  <h2>🎨 Your village theme</h2>
+  <p class="muted" style="margin-bottom:14px">Pick the background colours you like. Saved to your account.</p>
+  {% with gallery=true %}{% include "partials/theme_switcher.html" %}{% endwith %}
+</section>
+
+<section class="card" style="margin-top:18px">
+  <h2>📜 Recent matches</h2>
+  {% if history %}
+  <table class="table">
+    <thead><tr><th>Date</th><th>Mode</th><th>Correct</th><th>Points</th><th>Rank</th></tr></thead>
+    <tbody>
+    {% for m in history %}
+      <tr><td>{{ m.played_at.strftime('%d %b, %H:%M') }}</td><td>{{ m.mode }}</td><td>{{ m.correct }}/{{ m.total }}</td><td>{{ m.points }}</td><td>{{ m.rank or '-' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No matches yet — go play!</p>{% endif %}
+</section>
+{% endblock %}

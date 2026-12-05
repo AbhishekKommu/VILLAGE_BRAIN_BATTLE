@@ -1,0 +1,10 @@
+:root{
+  --bg-gradient:linear-gradient(180deg,#ffd8a8,#fff9db);
+  --surface:rgba(255,249,219,.88); --surface-2:rgba(255,255,255,.64);
+  --text:#4a3410; --muted:#8a6d2b;
+  --primary:#e8a317; --primary-contrast:#3a2800; --accent:#c2410c;
+  --success:#2f9e44; --danger:#c92a2a;
+  --border:rgba(140,100,10,.22); --shadow:0 12px 34px rgba(140,90,0,.25);
+  --nav-bg:rgba(255,246,210,.86);
+}
+body::before{background-image:url("../../images/backgrounds/harvest-festival.svg");filter:hue-rotate(20deg) saturate(.95) brightness(1.05)}

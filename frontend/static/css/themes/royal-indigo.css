@@ -1,0 +1,17 @@
+/* Theme pack: royal-indigo */
+:root{
+  --bg-gradient:linear-gradient(180deg,#1a0b4a,#6a3fc0);
+  --surface:rgba(36,20,80,.8);
+  --surface-2:rgba(90,60,170,.5);
+  --text:#f3ecff;
+  --muted:#c4b5f0;
+  --primary:#a78bfa;
+  --primary-contrast:#1a0b4a;
+  --accent:#f9c74f;
+  --success:#4cd38a;
+  --danger:#ff7aa8;
+  --border:rgba(210,190,255,.24);
+  --shadow:0 14px 38px rgba(10,0,40,.6);
+  --nav-bg:rgba(26,11,74,.82);
+}
+body::before{background-image:url("../../images/backgrounds/royal-indigo.svg")}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ current_theme.key }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Village Brain Battle{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base/reset.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components/buttons.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components/cards.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components/modal.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/game.css') }}">
+  <!-- Theme pack is loaded last so it overrides the default variables -->
+  <link id="theme-css" rel="stylesheet" href="{{ url_for('static', filename='css/themes/' ~ current_theme.css) }}">
+  <script>
+    window.VBB_THEMES = {{ themes|tojson }};
+    window.VBB_STATIC = "{{ url_for('static', filename='') }}";
+    window.VBB_CURRENT_THEME = "{{ current_theme.key }}";
+  </script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% include "partials/navbar.html" %}
+  <div class="flash-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+  </div>
+  <main>{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+  <script src="{{ url_for('static', filename='js/theme-manager.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

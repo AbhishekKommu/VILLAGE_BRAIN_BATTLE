@@ -1,0 +1,17 @@
+/* Theme pack: monsoon-green */
+:root{
+  --bg-gradient:linear-gradient(180deg,#6e8f9a,#cfeadb);
+  --surface:rgba(236,252,244,.84);
+  --surface-2:rgba(255,255,255,.62);
+  --text:#0e3b2e;
+  --muted:#4f7a6a;
+  --primary:#1f9d68;
+  --primary-contrast:#ffffff;
+  --accent:#2b8aa3;
+  --success:#1f9d68;
+  --danger:#d6336c;
+  --border:rgba(20,90,60,.2);
+  --shadow:0 12px 34px rgba(10,60,50,.28);
+  --nav-bg:rgba(230,250,240,.84);
+}
+body::before{background-image:url("../../images/backgrounds/monsoon-green.svg")}

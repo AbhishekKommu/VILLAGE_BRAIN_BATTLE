@@ -1,0 +1,25 @@
+{# Theme picker. Set `gallery=true` before including to render the large version. #}
+{% if gallery %}
+<div class="theme-gallery" data-theme-list>
+  {% for key, t in themes.items() %}
+    <button type="button" class="theme-chip {{ 'active' if key == current_theme.key }}" data-theme-key="{{ key }}">
+      <span class="emoji">{{ t.emoji }}</span>
+      <strong>{{ t.name }}</strong>
+      <small>{{ t.tagline }}</small>
+      <span class="dots">{% for c in t.swatch %}<i style="background:{{ c }}"></i>{% endfor %}</span>
+    </button>
+  {% endfor %}
+</div>
+{% else %}
+<div class="theme-switcher" id="theme-switcher">
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="true">🎨 Theme</button>
+  <div class="theme-menu" data-theme-list>
+    {% for key, t in themes.items() %}
+      <button type="button" class="theme-chip {{ 'active' if key == current_theme.key }}" data-theme-key="{{ key }}">
+        <span class="dots">{% for c in t.swatch %}<i style="background:{{ c }}"></i>{% endfor %}</span>
+        <span>{{ t.emoji }} {{ t.name }}<small>{{ t.tagline }}</small></span>
+      </button>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

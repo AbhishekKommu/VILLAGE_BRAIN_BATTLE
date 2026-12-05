@@ -1,0 +1,10 @@
+:root{
+  --bg-gradient:linear-gradient(180deg,#1b1038,#6a3d99);
+  --surface:rgba(34,20,70,.78); --surface-2:rgba(110,70,170,.45);
+  --text:#f4eeff; --muted:#cdb9f2;
+  --primary:#e599f7; --primary-contrast:#200a3c; --accent:#ffd43b;
+  --success:#4cd38a; --danger:#ff7aa8;
+  --border:rgba(220,190,255,.24); --shadow:0 14px 38px rgba(20,0,50,.55);
+  --nav-bg:rgba(24,12,56,.84);
+}
+body::before{background-image:url("../../images/backgrounds/midnight-village.svg");filter:hue-rotate(70deg) saturate(1.2)}

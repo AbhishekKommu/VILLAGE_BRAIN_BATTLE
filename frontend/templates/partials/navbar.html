@@ -1,0 +1,19 @@
+<header class="navbar">
+  <div class="inner">
+    <a class="brand" href="{{ url_for('game.index') }}">🌾 Village Brain Battle</a>
+    <nav class="nav-links">
+      <a href="{{ url_for('game.index') }}">Home</a>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('game.lobby') }}">Play</a>
+        <a href="{{ url_for('leaderboard.leaderboard') }}">Leaderboard</a>
+        <a href="{{ url_for('profile.profile') }}">{{ current_user.avatar }} {{ current_user.username }}</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('leaderboard.leaderboard') }}">Leaderboard</a>
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Sign up</a>
+      {% endif %}
+      {% include "partials/theme_switcher.html" %}
+    </nav>
+  </div>
+</header>
