@@ -10,7 +10,7 @@ THEMES = {
         "tagline": "Warm golden morning over the huts",
         "css": "village-sunrise.css",
         "background": "sunrise-village.svg",
-        "swatch": ["#ffd7a0", "#f08a24", "#e4572e"],
+        "swatch": ["#ffd7a0", "#5df711", "#e4572e"],
     },
     "village-midnight": {
         "key": "village-midnight",
@@ -19,12 +19,12 @@ THEMES = {
         "tagline": "Starry night, glowing windows",
         "css": "village-midnight.css",
         "background": "midnight-village.svg",
-        "swatch": ["#0b1230", "#ffd166", "#7aa2ff"],
+        "swatch": ["#0b1230", "#174ff8", "#d2dffd"],
     },
     "harvest-festival": {
         "key": "harvest-festival",
         "name": "Harvest Festival",
-        "emoji": "🎃",
+        "emoji": "🎃",  
         "tagline": "Autumn oranges and festival lanterns",
         "css": "harvest-festival.css",
         "background": "harvest-festival.svg",
